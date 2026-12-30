@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Behavior Search for NVIDIA SimReady, by Janelle Ghanem</title>
-<meta name="description" content="Search 2,167 NVIDIA SimReady 3D assets by how they move in physics simulation, not how they look. Tested on held-out probes in MuJoCo and PhysX.">
+<meta name="description" content="Search 2,084 NVIDIA SimReady 3D assets by how they move in physics simulation, not how they look. Tested on held-out probes in MuJoCo and PhysX.">
 <meta name="author" content="Janelle Ghanem">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Behavior Search for NVIDIA SimReady, by Janelle Ghanem">
-<meta property="og:description" content="Search 2,167 NVIDIA SimReady 3D assets by how they move in physics simulation, not how they look. Tested on held-out probes in MuJoCo and PhysX.">
+<meta property="og:description" content="Search 2,084 NVIDIA SimReady 3D assets by how they move in physics simulation, not how they look. Tested on held-out probes in MuJoCo and PhysX.">
 <meta property="og:url" content="https://ghanemja.github.io/behaviors/">
 <meta property="og:image" content="https://ghanemja.github.io/behaviors/cover.jpg">
 <meta property="og:image:width" content="1080">
@@ -1128,6 +1128,7 @@ function buildChecks() {
     `<b>The learned model is not the best method.</b> The JEPA trails simple statistics of the same probe runs by ${Math.abs(dJ.difference).toFixed(2)} R² (95% interval ${Math.abs(dJ["95% CI"][1]).toFixed(2)} to ${Math.abs(dJ["95% CI"][0]).toFixed(2)}). Here the simulator does the heavy lifting; a learned model earns its place when you don't know what to measure, such as video.`,
     `<b>My probes, not every task.</b> Pushes, a tilting floor and drops. Grasping, stacking and contact with other materials are not tested.`,
     `<b>Rigid objects only.</b> Objects with 2 to 4 rigid parts are frozen into one body; 371 articulated assets with more parts are left out.`,
+    `<b>Withdrawn objects.</b> NVIDIA took 167 assets out of SimReady on December 3, 2026. The 82 that were in this search have been removed. The scores and run counts here are from before that, when they were included.`,
     `<b>Size-normalized.</b> Neighbors behave alike at their own scale; size and mass are shown separately so you can filter.`,
   ];
   $("#limits").innerHTML = limits.filter(Boolean).map((c) => `<li>${c}</li>`).join("");
