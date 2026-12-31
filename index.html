@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: sticky app bar with Search / Info tabs; a main column (hero + search results, or the info sections) and a sticky right rail
+/* Layout: sticky app bar with one button for the results page; a main column (hero + search results, or the info sections) and a sticky right rail
    holding the behavior minimap and the browse grid. The map opens as a pop-up on load, then flies into the rail's top-right slot.
    Visual language from the Crochet app: ink outlines, hard shadows, pastel fills. */
 :root {
@@ -537,6 +537,19 @@ footer { font-size: 14.5px; }
   .gridscroll { max-height: 280px; }
 }
 .seg button[hidden] { display: none; }
+
+/* One-line headline over a centered search, one button for the results page. */
+.viewbtn { flex: none; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--rim); background: var(--surface); color: var(--ink); font: 650 15px var(--body); cursor: pointer; white-space: nowrap; }
+.viewbtn:hover { background: var(--butter); }
+.viewbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hero { justify-items: center; gap: 22px; padding-block: 34px 44px; }
+.hero h1 { font-size: clamp(18px, calc(var(--mainw) / 27), 38px); line-height: 1.25; text-align: center; white-space: nowrap; }
+.searchwrap, .hero-foot { width: 100%; max-width: 760px; }
+.searchwrap .tries { justify-content: center; }
+.hero .stats { width: 100%; }
+@media (max-width: 760px) { .hero h1 { white-space: normal; text-wrap: balance; font-size: clamp(27px, 7.6vw, 38px); } }
+@media (max-width: 999px) { .viewbtn { margin-left: auto; } #dockM { margin-left: 0; } }
+@media (max-width: 600px) { .viewbtn { padding: 0 14px; font-size: 14px; } }
 </style>
 </head>
 <body>
@@ -546,21 +559,17 @@ footer { font-size: 14.5px; }
 
 <header class="appbar">
   <div class="brand"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="5" cy="11" r="3" fill="#2a78d6" stroke="#1E1B2E" stroke-width="1.5"/><circle cx="12" cy="6" r="3" fill="#eb6834" stroke="#1E1B2E" stroke-width="1.5"/><circle cx="13" cy="13" r="2.4" fill="#1baf7a" stroke="#1E1B2E" stroke-width="1.5"/></svg></span><span>Behavior Search</span></div>
-  <div class="tabs" role="tablist" aria-label="Sections">
-    <button type="button" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="true">Search</button>
-    <button type="button" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" tabindex="-1">Info</button>
-  </div>
   <span class="barnote">NVIDIA SimReady · <span class="nA">2,000+</span> assets · MuJoCo + PhysX · JEPA</span>
+  <button type="button" class="viewbtn" id="viewBtn">Results and QA</button>
   <div id="dockM"></div>
 </header>
 
 <div class="app">
   <main>
-    <div id="panel-search" role="tabpanel" aria-labelledby="tab-search">
+    <div id="panel-search">
       <section class="hero" aria-labelledby="hero-h">
         <div class="eyebrow">NVIDIA SimReady · <span class="nA">2,000+</span> assets · simulated in MuJoCo and PhysX · JEPA</div>
         <h1 id="hero-h">Search objects by <em>how they move</em>, not how they look</h1>
-        <p class="byline">By <a href="https://github.com/ghanemja">Janelle Ghanem</a></p>
         <div class="searchwrap">
           <div class="searchbar" role="search">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
@@ -607,7 +616,7 @@ footer { font-size: 14.5px; }
       </section>
     </div>
 
-    <div id="panel-info" role="tabpanel" aria-labelledby="tab-info" hidden>
+    <div id="panel-info" hidden>
       <header class="info-head">
         <div class="eyebrow">Info</div>
         <h1>What I found, and how it works</h1>
@@ -957,21 +966,14 @@ function render(now) {
   requestAnimationFrame(render);
 }
 
-// ---------- tabs ----------
-const tabs = [$("#tab-search"), $("#tab-info")];
+// ---------- search page and results page ----------
 function showTab(name, keepScroll) {
   const changed = $(`#panel-${name}`).hidden;
-  tabs.forEach((t) => { const on = t.id === "tab-" + name; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; $("#" + t.getAttribute("aria-controls")).hidden = !on; });
+  for (const n of ["search", "info"]) $("#panel-" + n).hidden = n !== name;
+  $("#viewBtn").textContent = name === "info" ? "Back to search" : "Results and QA";
   if (changed && !keepScroll) scrollTo({ top: 0, behavior: "auto" });
 }
-tabs.forEach((t, k) => {
-  t.addEventListener("click", () => showTab(t.id.slice(4)));
-  t.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const n = tabs[(k + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-    n.focus(); showTab(n.id.slice(4));
-  });
-});
+$("#viewBtn").addEventListener("click", () => showTab($("#panel-info").hidden ? "info" : "search"));
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-goto]"); if (!b) return;
   showTab("info", true);
