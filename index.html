@@ -536,6 +536,7 @@ footer { font-size: 14.5px; }
   .rail { position: static; max-height: none; }
   .gridscroll { max-height: 280px; }
 }
+.seg button[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -757,7 +758,7 @@ const DOES = { "slides": "slide", "tips high": "tip if pushed high", "tippy": "t
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (matchMedia("(max-width: 600px)").matches) document.getElementById("q").placeholder = "Search objects";
 let D, A, NF, R2 = null;
-let probe = "push_high", query = 0, playing = !reduce, t0 = performance.now(), tPaused = 2.6;
+let wasHigh = false, probe = "push_high", query = 0, playing = !reduce, t0 = performance.now(), tPaused = 2.6;
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const $ = (s) => document.querySelector(s);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -984,7 +985,7 @@ function archDot(a) { return `<span class="dot" style="background:var(${ARCH[a.a
 
 function buildProbes() {
   $("#probes").innerHTML = Object.entries(PROBES).map(([k, p]) => `<button type="button" data-p="${k}" aria-pressed="${k === probe}">${p.label}</button>`).join("");
-  $("#probes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; probe = b.dataset.p; restart(); refreshStage(); });
+  $("#probes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; probe = b.dataset.p; wasHigh = false; restart(); refreshStage(); });
   $("#play").addEventListener("click", () => { if (playing) { tPaused = (performance.now() - t0) / 1000; playing = false; } else { t0 = performance.now() - tPaused * 1000; playing = true; } $("#play").textContent = playing ? "Pause" : "Play"; });
   $("#play").textContent = playing ? "Pause" : "Play";
 }
@@ -1098,8 +1099,15 @@ function buildStage() {
   for (const row of ["#behRow", "#appRow"]) $(row).addEventListener("click", (e) => { const b = e.target.closest(".tile"); if (b) setQuery(+b.dataset.i, true); });
 }
 function refreshStage() {
-  [...$("#probes").children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.p === probe));
-  $("#probeNote").textContent = PROBES[probe].note;
+  // A flat object has no meaningful high and low push: the bar is about as thick as the object is tall.
+  const flat = !!A[query].flat;
+  if (flat && probe === "push_high") { probe = "push_low"; wasHigh = true; } else if (!flat && wasHigh) { if (probe === "push_low") probe = "push_high"; wasHigh = false; }
+  [...$("#probes").children].forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.p === probe);
+    if (b.dataset.p === "push_high") b.hidden = flat;
+    if (b.dataset.p === "push_low") b.textContent = flat ? "Push" : PROBES.push_low.label;
+  });
+  $("#probeNote").textContent = flat && probe === "push_low" ? "A bar pushes it from the side. It's too flat for a separate high and low push." : PROBES[probe].note;
   qView.set(query, probe);
   behViews.forEach((v, k) => v.set((behMode === "def" ? A[query].beh : A[query].alt)[k], probe));
   appViews.forEach((v, k) => v.set(A[query].app[k], probe));
@@ -1110,7 +1118,7 @@ function setQuery(i, scroll) {
   const a = A[i];
   $("#qinfo").innerHTML = `<div><h2>${a.name}</h2><div class="qid">${a.id}</div></div>
     <span class="arch">${archDot(a)}${ARCH[a.arch].label}</span>
-    <ul class="does">${a.does.map((d) => `<li>${cap(d)}</li>`).join("")}</ul>
+    <ul class="does">${a.does.map((d) => `<li>${cap(a.flat && /pushed/.test(d) ? "tips when pushed" : d)}</li>`).join("")}</ul>
     <dl class="facts"><div><dt>Size</dt><dd>${fmtSize(a.S)}</dd></div><div><dt>Mass</dt><dd>${fmtMass(a.mass)}</dd></div>
     <div><dt>Friction</dt><dd>${a.mu.toFixed(2)}</dd></div><div><dt>Restitution</dt><dd>${a.e.toFixed(2)}</dd></div></dl>
     ${issues(a).length ? `<div class="warnbox"><strong>Data notes</strong>${issues(a).map((n) => `<span>${cap(n)}</span>`).join("")}</div>` : ""}
