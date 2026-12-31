@@ -275,7 +275,7 @@ footer { border-top: var(--bw) solid var(--ink); padding-block: 22px 40px; font-
 .mapcard.mini #map { height: 100%; border-radius: 0; }
 #mapModal { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; }
 #mapModal[hidden] { display: none; }
-#mapModal .scrim { position: absolute; inset: 0; background: rgba(30, 27, 46, .45); transition: opacity .45s var(--ease); }
+#mapModal .scrim { position: absolute; inset: 0; background: rgba(30, 27, 46, .32); transition: opacity .45s var(--ease); }
 #mapModal.closing .scrim { opacity: 0; }
 #mapSlot { position: relative; width: min(1040px, 100%); }
 .tip { position: fixed; z-index: 40; pointer-events: none; background: var(--surface); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: var(--r-sm); padding: 8px; display: grid; grid-template-columns: 48px auto; gap: 8px; align-items: center; font-size: 13px; box-shadow: var(--sh); max-width: 280px; }
@@ -304,7 +304,7 @@ footer { border-top: var(--bw) solid var(--ink); padding-block: 22px 40px; font-
   .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mapcard.open { padding: 14px 16px 16px; gap: 10px; }
   .mapcard.open #map { flex-basis: 50vh; }
-  .mc-intro .long, .mc-foot .hint, .legend > span:last-child { display: none; }
+  
   .mc-intro .short { display: block; font-size: 15px; }
   .legend { gap: 4px 12px; font-size: 12px; }
   .mc-foot .btn { flex: 1 1 auto; }
@@ -482,6 +482,45 @@ footer { font-size: 14.5px; }
   .xfer { font-size: 13.5px; border-spacing: 2px; } .xfer th { font-size: 12.5px; padding: 3px 1px; } .xfer td { padding: 8px 2px; }
   #pushBars .bars, #pushBars .axis { grid-template-columns: minmax(0, 125px) minmax(0, 1fr) 54px; }
 }
+
+/* Softer still: grey-violet outlines and pale shadows. Dark ink is kept for text. */
+:root { --rim: #8F89A8; --shade: #DEDAEA; --sh-s: 2px 2px 0 var(--shade); --sh-m: 2px 3px 0 var(--shade); }
+.appbar, footer, #stage, section.block { border-color: var(--edge); }
+.mark, .tabs, .seg, .hero h1 em, .searchbar, .browse, .mapcard, .query, .tile, .pair, .qa-card, .how li, .chart, .recap, #sugg, .tip,
+.btn, .chip[aria-pressed="true"], .badge, .how li::before, .mapcard.open .mc-label, .rowhead h3,
+.tabs button[aria-selected="true"], .seg button[aria-pressed="true"] { border-color: var(--rim); }
+.tile, .qa-card, .how li, .seg { border-color: var(--edge); }
+.mapcard.open { box-shadow: 0 18px 48px -18px #1E1B2E4D; }
+.mapcard.mini { border-color: var(--rim); }
+.btn, .btn:active, .chip:hover, .thumb:hover { box-shadow: none; }
+#sugg, .tip { box-shadow: 0 8px 24px -10px #1E1B2E40; }
+.tile:hover, .chip:hover, .thumb:hover { border-color: var(--rim); }
+.track .bar.hl, .track .bar.hl2 { box-shadow: none; }
+.xfer td.same { outline-color: var(--accent); }
+
+/* Opening screen: what this is, one example, one button. */
+.mc-intro h2 { font-size: clamp(25px, 3vw, 36px); line-height: 1.12; text-wrap: balance; }
+.mc-intro p { font-size: 17px; line-height: 1.5; }
+.mc-foot { gap: 12px 16px; }
+.mc-foot .hint { flex: 1 1 auto; text-align: right; font-size: 15px; }
+.mc-foot .btn { min-height: 48px; padding: 0 26px; font-size: 16px; }
+.mc-eg { display: flex; align-items: center; gap: 12px; }
+.mc-eg b { font-size: 15px; font-weight: 650; color: var(--ink-2); white-space: nowrap; }
+.mc-eg figure { margin: 0; display: grid; justify-items: center; gap: 4px; }
+.mc-eg img { width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.mc-eg figcaption { font-size: 13.5px; font-weight: 600; max-width: 104px; text-align: center; line-height: 1.25; }
+@media (max-width: 600px) {
+  .mapcard.open { padding: 18px 16px 16px; gap: 12px; }
+  .mc-intro p { font-size: 16px; }
+  .mc-eg { width: 100%; justify-content: space-between; gap: 6px; align-items: start; }
+  .mc-eg b { align-self: center; font-size: 13.5px; white-space: normal; text-align: center; line-height: 1.2; }
+  .mc-eg img { width: 50px; height: 50px; }
+  .mc-eg figcaption { font-size: 12.5px; max-width: 74px; }
+  .mc-foot .hint { display: none; }
+}
+.mapcard.open .mc-label { display: none; }
+.mapcard.open .mc-head { position: absolute; top: 20px; right: 20px; z-index: 1; }
+.mapcard.open .mc-intro h2 { padding-right: 48px; }
 </style>
 </head>
 <body>
@@ -664,16 +703,15 @@ footer { font-size: 14.5px; }
         </button>
       </div>
       <div class="mc-intro">
-        <h2 id="mc-title">Every object, placed by how it moves</h2>
-        <p class="long">Each dot is one of <span class="nA">2,000+</span> SimReady assets. Dots that sit close together react to pushes, ramps and drops alike, whatever they look like. Hover to peek, click one to search from it.</p>
-        <p class="short">Each dot is an asset. Dots close together react alike, whatever they look like. Tap one to search from it.</p>
+        <h2 id="mc-title">Find objects that move alike, even when they look different</h2>
+        <p>I pushed, tilted and dropped <span class="nA">2,000+</span> objects in a physics simulator. Each dot is one object, and dots close together moved in similar ways.</p>
         <div class="legend" id="legend"></div>
       </div>
       <canvas id="map" aria-label="Scatter plot of SimReady assets placed by behavior similarity"></canvas>
       <div class="mc-foot">
+        <div class="mc-eg" id="mcEg"></div>
+        <span class="hint" id="mcHint">Click any dot, or</span>
         <button type="button" class="btn" id="mcGo">Start searching</button>
-        <div class="mc-timer" id="mcTimer" aria-hidden="true"><span></span></div>
-        <span class="hint" id="mcHint">The map shrinks to the top-right corner. Click it there to open it again.</span>
       </div>
     </div>
   </div>
@@ -1070,7 +1108,7 @@ function setQuery(i, scroll) {
   behViews = [...$("#behRow").querySelectorAll(".view")].map((el) => new View(el));
   appViews = [...$("#appRow").querySelectorAll(".view")].map((el) => new View(el));
   [...$("#grid").children].forEach((b) => b.setAttribute && b.setAttribute("aria-current", +b.dataset.i === i));
-  $("#mcLive").textContent = a.name;
+  $("#mcLive").textContent = a.name; drawExample();
   restart();
   refreshStage();
   drawMap();
@@ -1160,13 +1198,15 @@ function drawMap() {
   for (const p of mapPts) {
     g.beginPath(); g.arc(p.x, p.y, p.i === hoverI ? R + 2 : R, 0, 2 * Math.PI);
     g.fillStyle = css(ARCH[A[p.i].arch].c); g.fill();
-    g.lineWidth = lw; g.strokeStyle = ink; g.stroke();
+    g.lineWidth = lw; g.strokeStyle = "#FFFFFF"; g.stroke();
   }
   g.beginPath(); g.arc(q.x, q.y, mode === "open" ? 12 : mode === "dock" ? 8 : 4.5, 0, 2 * Math.PI); g.lineWidth = mode === "mini" ? 2 : 3; g.strokeStyle = acc; g.stroke();
   if (mode === "open") {
     g.font = `700 13px ${css("--body")}`; g.fillStyle = ink;
     const label = cap(A[query].name), tw = g.measureText(label).width;
-    g.fillText(label, Math.min(q.x + 16, W - tw - 4), Math.max(q.y - 10, 16));
+    const lx = Math.max(10, Math.min(q.x + 24, W - tw - 14)), ly = Math.max(q.y - 14, 22);
+    g.fillStyle = "#FFFFFFF2"; g.strokeStyle = css("--rim"); g.lineWidth = 1; g.beginPath(); g.roundRect(lx - 9, ly - 16, tw + 18, 23, 11.5); g.fill(); g.stroke();
+    g.fillStyle = ink; g.fillText(label, lx, ly);
   }
 }
 function flip(first, lift) {
@@ -1194,7 +1234,7 @@ function dockMap(focusSearch) {
   mapOpen = false;
   const first = card.getBoundingClientRect(), d = dockEl();
   card.classList.remove("open", "held"); card.classList.add("seen"); card.classList.toggle("mini", d.id === "dockM");
-  $("#mcHint").textContent = "Press Esc or click outside the map to shrink it back to the corner.";
+  $("#mcHint").textContent = "Click any dot, or";
   d.appendChild(card);
   $(".app").inert = false; $(".appbar").inert = false;
   modal.classList.add("closing");
@@ -1204,6 +1244,12 @@ function dockMap(focusSearch) {
   flip(first, d.closest(".rail, .appbar"));
   if (focusSearch && matchMedia("(pointer: fine)").matches) qIn.focus({ preventScroll: true });
   else if (focusSearch) $("#mcToggle").focus({ preventScroll: true });
+}
+function drawExample() {
+  const a = A[query], seen = new Set([a.name]), like = [];
+  for (const j of a.beh) if (!seen.has(A[j].name)) { seen.add(A[j].name); like.push(A[j]); if (like.length === 3) break; }
+  const pic = (o) => `<figure><img src="${o.thumb}" alt=""><figcaption>${cap(o.name)}</figcaption></figure>`;
+  $("#mcEg").innerHTML = `${pic(a)}<b>moves like</b>${like.map(pic).join("")}`;
 }
 function openMap() {
   if (mapOpen) return;
@@ -1218,9 +1264,7 @@ function openMap() {
   $("#mcGo").focus({ preventScroll: true });
 }
 function buildLegend() {
-  const counts = {}; A.forEach((a) => counts[a.arch] = (counts[a.arch] || 0) + 1);
-  $("#legend").innerHTML = Object.entries(ARCH).map(([k, v]) => `<span><span class="dot" style="background:var(${v.c})"></span>${v.label} (${counts[k] || 0})</span>`).join("") +
-    `<span><span class="dot" style="background:transparent;border:3px solid var(--accent)"></span>Current search, linked to its 4 behavior neighbors</span>`;
+  $("#legend").innerHTML = Object.entries(ARCH).map(([k, v]) => `<span><span class="dot" style="background:var(${v.c})"></span>${v.label}</span>`).join("");
 }
 function wireMap() {
   const nearest = (ev) => { const r = mapC.getBoundingClientRect(); const x = ev.clientX - r.left, y = ev.clientY - r.top; let best = -1, bd = 14 * 14; for (const p of mapPts) { const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = p.i; } } return best; };
@@ -1250,7 +1294,6 @@ function wireMap() {
   addEventListener("keydown", (e) => { if (e.key === "Escape" && mapOpen) dockMap(true); });
   card.addEventListener("pointermove", (e) => { if (mapOpen && e.pointerType === "mouse") card.classList.add("held"); });
   card.addEventListener("pointerleave", () => card.classList.remove("held"));
-  $("#mcTimer span").addEventListener("animationend", () => dockMap(true));
   mqSmall.addEventListener("change", () => { if (!mapOpen) { const d = dockEl(); card.classList.toggle("mini", d.id === "dockM"); d.appendChild(card); drawMap(); } });
   new ResizeObserver(() => drawMap()).observe(mapC);
 }
@@ -1336,7 +1379,6 @@ Promise.all([getJSON("data.json"), getJSON("round2.json")]).then(([data, round2]
   buildProbes(); buildSearch(); buildPicker(); buildStage(); buildPairs(); buildQA(); buildLegend(); buildChart(); buildChecks();
   setQuery(query, false);
   requestAnimationFrame(render);
-  if (!reduce && mapOpen) $("#mcTimer").classList.add("armed");
 }).catch((e) => {
   $("#grid").innerHTML = `<p class="count">Could not load the asset data (${e.message}). Reload the page to try again.</p>`;
   if (mapOpen) { $("#mcHint").textContent = "Could not load the asset data. Reload the page to try again."; }
