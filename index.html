@@ -310,6 +310,163 @@ footer { border-top: var(--bw) solid var(--ink); padding-block: 22px 40px; font-
   .mc-foot .btn { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } .mc-timer { display: none; } }
+
+/* Calmer version: one strong element per area (headline highlight, search bar, selected button). Boxes that only group
+   things get a light edge and no hard shadow, and small text is larger and darker. */
+:root {
+  --bg: #F6F7F3; --ink-2: #413D52; --muted: #5A566C; --line: #DEDBE6; --edge: #D3D0DD;
+  --bw: 1.5px; --sh: none; --sh-lg: none; --r-hero: 22px; --r-card: 18px; --r-tile: 14px; --r-sm: 10px;
+}
+body { font-size: 16px; line-height: 1.6; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.hero > .eyebrow, .info-head > .eyebrow { display: none; }
+
+.appbar { border-bottom-color: var(--edge); }
+.mark { box-shadow: none; }
+.tabs, .seg { border-color: transparent; background: #EAE8F1; }
+.tabs button { font-size: 15px; font-weight: 650; }
+.tabs button[aria-selected="true"] { box-shadow: none; border-color: transparent; }
+.seg button { font-size: 15px; }
+.seg button[aria-pressed="true"] { box-shadow: none; border-color: var(--edge); }
+.seg.mini button { font-size: 14px; }
+.barnote { font-size: 13.5px; }
+
+.hero { gap: 24px; padding-block: 22px 44px; }
+.hero h1 { font-size: clamp(36px, calc(var(--mainw) / 19), 76px); font-weight: 750; line-height: 1.12; letter-spacing: -.022em; }
+.hero h1 em { border: 0; box-shadow: none; padding: .02em .16em .06em; }
+.byline { margin-top: -8px; font-weight: 600; }
+.searchbar { min-height: 64px; box-shadow: 0 2px 0 #1E1B2E1F; }
+.searchbar input { height: 60px; }
+.searchbar:focus-within { outline-width: 2px; outline-offset: 2px; }
+#sugg { border-color: var(--edge); box-shadow: 0 12px 32px -12px #1E1B2E40; }
+#sugg img { border-color: var(--line); }
+#sugg small { font-size: 13.5px; }
+.lede { font-size: 18px; line-height: 1.65; max-width: 68ch; }
+.stats { gap: 0; border-block: 1px solid var(--edge); }
+.stat { padding: 14px 18px 14px 0; background: none; border: 0; border-radius: 0; align-content: start; }
+.stat + .stat { padding-left: 18px; border-left: 1px solid var(--edge); }
+.stat b { font-size: 26px; font-weight: 750; line-height: 1.3; }
+.stat span { font-size: 14px; line-height: 1.4; }
+
+.chip { border-color: var(--edge); font-size: 14px; font-weight: 600; min-height: 34px; }
+.chip:hover { box-shadow: none; transform: none; border-color: var(--ink); }
+.chip[aria-pressed="true"] { border-color: transparent; }
+.tries { font-size: 15px; }
+.tries .chip { font-size: 14.5px; }
+.dot, .does li::before { border-width: 0; }
+.btn { font-weight: 700; font-size: 15px; border-color: transparent; }
+.btn:active { transform: translateY(1px); box-shadow: none; }
+.iconbtn { border-color: var(--edge); }
+
+.browse, .mapcard, .query, .tile, .pair, .qa-card, .how li, .chart { border-color: var(--edge); }
+.mapcard.open { box-shadow: 0 24px 60px -24px #1E1B2E66; }
+.mapcard.open .mc-label { transform: none; border-color: transparent; }
+.mapcard.mini { box-shadow: none; }
+.mc-label { font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.mc-label .live { font-family: var(--body); font-size: 13.5px; }
+.mc-intro h2 { font-weight: 750; }
+.legend { font-size: 14px; }
+.mc-foot .hint { font-size: 14px; }
+.mc-timer { height: 8px; border-color: var(--edge); }
+.count { font-size: 13.5px; }
+.thumb { border-color: var(--line); }
+.thumb:hover { transform: none; box-shadow: none; border-color: var(--ink); }
+.thumb[aria-current="true"] { outline-width: 2px; }
+.tip { border-color: var(--edge); font-size: 14px; box-shadow: 0 8px 24px -10px #1E1B2E59; }
+
+#stage, section.block, footer { border-top-color: var(--edge); }
+#stage { gap: 20px; padding-block: 40px; }
+.stage-head { max-width: 72ch; }
+.stage-head h2, .block-head h2 { font-size: clamp(25px, 2.3vw, 32px); font-weight: 750; }
+.probe-note { font-size: 15px; }
+.view { border: 0; border-radius: 4px; }
+.tile .view { border-radius: 4px; }
+.qinfo h2 { font-size: 28px; font-weight: 750; }
+.qid { font-size: 13px; }
+.facts { gap: 0 20px; }
+.facts div { padding: 9px 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.facts dt { font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.facts dd { font-family: var(--body); font-size: 17px; font-weight: 600; }
+.does li { font-size: 16px; }
+.warnbox { border-color: transparent; font-size: 14.5px; }
+.arch { font-size: 14.5px; font-weight: 600; }
+.rowhead h3 { font-size: 20px; font-weight: 750; padding: 0; border: 0; border-radius: 0; background: none; }
+.rowhead.beh h3 { background: linear-gradient(transparent 62%, var(--sky) 62% 94%, transparent 94%); }
+.rowhead span { font-size: 14.5px; }
+.row { gap: 14px; }
+.tile { padding: 10px; }
+.tile:hover { transform: none; box-shadow: none; border-color: var(--ink); }
+.tile .nm, .pair .nm { font-size: 16px; font-weight: 700; }
+.tile .meta { font-size: 14px; }
+.tile .flag { border-color: transparent; }
+.score { font-family: var(--body); }
+
+.info-head { gap: 16px; padding-block: 22px 34px; }
+.info-head h1 { font-size: clamp(32px, 3.6vw, 54px); font-weight: 750; line-height: 1.1; letter-spacing: -.022em; }
+.info-head p { font-size: 18px; max-width: 68ch; }
+section.block { padding-block: 44px; gap: 22px; }
+.block-head { max-width: 68ch; gap: 8px; }
+.pairs, .qa, .how { gap: 20px; }
+.pair { padding: 14px; }
+.pair .sub, .shown { font-size: 14px; }
+.pair .scores { font-family: var(--body); font-size: 14px; font-weight: 600; }
+.pair .scores span { padding: 2px 10px; border-color: transparent; background: #EFEDF6; }
+.pair .why { font-size: 15px; }
+.badge { font-size: 14px; font-weight: 650; border-color: transparent; }
+.qa-card, .how li { padding: 20px; }
+.qa-kind { font-size: 13.5px; font-weight: 650; letter-spacing: 0; text-transform: capitalize; border-color: transparent; }
+.qa-card b { font-weight: 750; }
+.qa-card p, .how p { font-size: 15.5px; }
+.qa-card .mini button { border-color: var(--line); }
+.how li::before { border-color: transparent; font-family: var(--body); font-weight: 700; font-size: 14px; }
+.how h3, .chart h3, .subhead { font-weight: 700; font-size: 19px; }
+.chart { padding: 22px; }
+.chart .sub { font-size: 15px; max-width: 72ch; }
+.chart h4 small, .bars .lab small { font-size: 13.5px; }
+.bars .lab { font-size: 15px; }
+.bars .val { font-family: var(--body); font-size: 15px; font-weight: 600; }
+.axis { font-family: var(--body); font-size: 13px; }
+.track .bar { border-color: transparent; background: #DAD6E6; }
+.track .bar.hl, .track .bar.hl2 { box-shadow: none; }
+.checks, .limits { font-size: 16px; max-width: 72ch; gap: 12px; }
+.checks li::before { border-color: transparent; }
+details { font-size: 15px; }
+footer { font-size: 14.5px; }
+
+@media (max-width: 600px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--edge); }
+  .lede, .info-head p { font-size: 17px; }
+  .mc-intro .short { font-size: 16px; }
+  .legend { font-size: 13.5px; }
+  .tile .meta { font-size: 13.5px; }
+}
+
+/* Keep the ink-outline character on the main pieces; lists of small things stay light. */
+:root { --sh-s: 2px 2px 0 var(--ink); --sh-m: 3px 3px 0 var(--ink); }
+.appbar { border-bottom-color: var(--ink); }
+.mark { box-shadow: var(--sh-s); }
+.tabs, .seg { border-color: var(--ink); background: var(--soft); }
+.tabs button[aria-selected="true"], .seg button[aria-pressed="true"] { border-color: var(--ink); }
+.hero h1 em { border: 1.5px solid var(--ink); box-shadow: var(--sh-m); margin-right: .07em; }
+.searchbar { box-shadow: var(--sh-m); }
+.btn, .chip[aria-pressed="true"], .badge, .how li::before, .mapcard.open .mc-label { border-color: var(--ink); }
+.browse, .mapcard, .query, .tile, .pair, .qa-card, .how li, .chart { border-color: var(--ink); }
+.query, .pair, .chart, .mapcard:not(.mini):not(.open), .browse { box-shadow: var(--sh-m); }
+.mapcard.open { box-shadow: 4px 4px 0 var(--ink); }
+.tile:hover { box-shadow: var(--sh-s); }
+#sugg, .tip { border-color: var(--ink); box-shadow: var(--sh-m); }
+.rowhead h3 { padding: 2px 13px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--surface); font-size: 18px; }
+.rowhead.beh h3 { background: var(--sky); }
+
+/* Plain-language summary at the top of Info */
+.recap { margin: 0; background: var(--surface); border: 1.5px solid var(--ink); border-radius: var(--r-card); box-shadow: var(--sh-m); padding: 6px 24px; max-width: 900px; }
+.recap div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 20px; padding: 16px 0; }
+.recap div + div { border-top: 1px solid var(--line); }
+.recap dt { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.45; }
+.recap dd { margin: 0; font-size: 17px; max-width: 62ch; }
+@media (max-width: 600px) { .recap { padding: 4px 18px; } .recap div { grid-template-columns: minmax(0, 1fr); } .recap dd { font-size: 16px; } }
 </style>
 </head>
 <body>
@@ -353,7 +510,7 @@ footer { border-top: var(--bw) solid var(--ink); padding-block: 22px 40px; font-
           <div class="stats">
             <div class="stat"><b class="nA">…</b><span>rigid assets, CC BY 4.0</span></div>
             <div class="stat"><b id="statRuns">…</b><span>simulated probe runs, MuJoCo and PhysX</span></div>
-            <div class="stat"><b id="statR2">…</b><span id="statR2l">R² on unseen probes, behavior vs looks</span></div>
+            <div class="stat"><b id="statR2">…</b><span id="statR2l">score on new tests, matching by movement vs by looks (1 is perfect)</span></div>
             <div class="stat"><b>0</b><span>GPUs used</span></div>
           </div>
         </div>
@@ -385,6 +542,12 @@ footer { border-top: var(--bw) solid var(--ink); padding-block: 22px 40px; font-
         <div class="eyebrow">Info</div>
         <h1>What I found, and how it works</h1>
         <p>Findings from running all <span class="nA">2,000+</span> rigid SimReady assets through the same pokes, the physics bugs that fell out of it, and how the behavior model was built and tested.</p>
+        <dl class="recap">
+          <div><dt>What I did</dt><dd>I put <span class="nA">2,000+</span> objects through the same pushes, tilting floor and drops in a physics simulator, then matched the ones that reacted alike.</dd></div>
+          <div><dt>How I checked it</dt><dd>I held back three tests: a new push, a new ramp and a new drop. Then I guessed each object's reaction to them from its 5 closest matches.</dd></div>
+          <div><dt>What I found</dt><dd>Matching by movement explained about <b id="sumB">half</b> of the differences in how objects reacted. Matching by looks explained about <b id="sumA">a sixth</b>.</dd></div>
+          <div><dt>What it doesn't show</dt><dd>Everything here is simulated. No real robot or real object was tested, and the size of the lead depends on the simulator and how detailed the shapes are.</dd></div>
+        </dl>
         <nav class="chips" aria-label="Jump to">
           <button type="button" class="chip" data-goto="same">Different looks, same behavior</button>
           <button type="button" class="chip" data-goto="diff">Same looks, different behavior</button>
@@ -1145,6 +1308,7 @@ fetch("data.json").then((r) => r.json()).then((data) => {
   if (data.runs) $("#statRuns").textContent = data.runs.toLocaleString();
   const mJ = data.eval.main[data.method === "stats" ? "Rollout statistics (hand-built)" : "JEPA behavior embedding"], mA = data.eval.main["Appearance (SigLIP2)"];
   if (mJ && mA) $("#statR2").textContent = `${mJ.R2.toFixed(2)} vs ${mA.R2.toFixed(2)}`;
+  if (mJ && mA) { $("#sumB").textContent = `${Math.round(mJ.R2 * 100)}%`; $("#sumA").textContent = `${Math.round(mA.R2 * 100)}%`; }
   query = Math.max(0, A.findIndex((a) => a.id === "food_canned_peach_a03"));
   buildProbes(); buildSearch(); buildPicker(); buildStage(); buildPairs(); buildQA(); buildLegend(); buildChart(); buildChecks();
   setQuery(query, false);
