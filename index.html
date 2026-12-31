@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Behavior Search for NVIDIA SimReady, by Janelle Ghanem</title>
-<meta name="description" content="Search 2,084 NVIDIA SimReady 3D assets by how they move in physics simulation, not how they look. Tested on held-out probes in MuJoCo and PhysX.">
+<meta name="description" content="Search 2,084 NVIDIA SimReady 3D assets by how they move in physics simulation, not how they look. Tested in MuJoCo and PhysX on movements no sorting method had seen.">
 <meta name="author" content="Janelle Ghanem">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Behavior Search for NVIDIA SimReady, by Janelle Ghanem">
-<meta property="og:description" content="Search 2,084 NVIDIA SimReady 3D assets by how they move in physics simulation, not how they look. Tested on held-out probes in MuJoCo and PhysX.">
+<meta property="og:description" content="Search 2,084 NVIDIA SimReady 3D assets by how they move in physics simulation, not how they look. Tested in MuJoCo and PhysX on movements no sorting method had seen.">
 <meta property="og:url" content="https://ghanemja.github.io/behaviors/">
 <meta property="og:image" content="https://ghanemja.github.io/behaviors/cover.jpg">
 <meta property="og:image:width" content="1080">
@@ -467,6 +467,21 @@ footer { font-size: 14.5px; }
 .recap dt { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.45; }
 .recap dd { margin: 0; font-size: 17px; max-width: 62ch; }
 @media (max-width: 600px) { .recap { padding: 4px 18px; } .recap div { grid-template-columns: minmax(0, 1fr); } .recap dd { font-size: 16px; } }
+
+/* Round 2 results */
+.xfer { width: 100%; min-width: 0; border-collapse: separate; border-spacing: 3px; font-family: var(--body); font-size: 15px; }
+.xfer th { font-size: 14px; font-weight: 600; line-height: 1.3; text-align: center; border: 0; padding: 4px 6px; vertical-align: bottom; background: none; }
+.xfer tbody th, .xfer thead th:first-child { text-align: left; vertical-align: middle; }
+.xfer td { text-align: center; padding: 9px 4px; border: 0; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.xfer td.same { outline: 2px solid var(--ink); outline-offset: -2px; font-weight: 700; }
+.xfer tr.gap > * { border-top: 14px solid transparent; background-clip: padding-box; }
+#bars h4 { margin: 0 0 14px; } #bars .axis + h4 { margin-top: 30px; }
+#pushBars .bars { grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 60px; } #pushBars .axis { grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 60px; }
+.limits a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .xfer { font-size: 13.5px; border-spacing: 2px; } .xfer th { font-size: 12.5px; padding: 3px 1px; } .xfer td { padding: 8px 2px; }
+  #pushBars .bars, #pushBars .axis { grid-template-columns: minmax(0, 125px) minmax(0, 1fr) 54px; }
+}
 </style>
 </head>
 <body>
@@ -504,13 +519,13 @@ footer { font-size: 14.5px; }
         </div>
         <div class="hero-foot">
           <div class="lede">
-            <p>Every rigid asset in NVIDIA's SimReady library (<span class="nA">2,000+</span> of them) got the same pokes in a physics simulator: pushed low, pushed high, tilted on a ramp, dropped. Search ranks objects by how they reacted, not by how they look. It was tested on probes no model saw, with MuJoCo and NVIDIA's own PhysX engine. Pick an object and compare what moves like it with what merely looks like it.</p>
+            <p>Every rigid asset in NVIDIA's SimReady library (<span class="nA">2,000+</span> of them) got the same pokes in a physics simulator: pushed low, pushed high, tilted on a ramp, dropped. Search ranks objects by how they reacted, not by how they look. I tested the idea on movements no sorting method had seen, in MuJoCo and in NVIDIA's own PhysX engine. Pick an object and compare what moves like it with what merely looks like it.</p>
             <button type="button" class="linkish" data-goto="how">How it works and what I found</button>
           </div>
           <div class="stats">
             <div class="stat"><b class="nA">…</b><span>rigid assets, CC BY 4.0</span></div>
-            <div class="stat"><b id="statRuns">…</b><span>simulated probe runs, MuJoCo and PhysX</span></div>
-            <div class="stat"><b id="statR2">…</b><span id="statR2l">score on new tests, matching by movement vs by looks (1 is perfect)</span></div>
+            <div class="stat"><b id="statRuns">…</b><span>simulated runs in the newest round of tests</span></div>
+            <div class="stat"><b id="statR2">…</b><span id="statR2l">score for predicting new movement, sorting by behavior vs by object type (1 is perfect)</span></div>
             <div class="stat"><b>0</b><span>GPUs used</span></div>
           </div>
         </div>
@@ -541,26 +556,26 @@ footer { font-size: 14.5px; }
       <header class="info-head">
         <div class="eyebrow">Info</div>
         <h1>What I found, and how it works</h1>
-        <p>Findings from running all <span class="nA">2,000+</span> rigid SimReady assets through the same pokes, the physics bugs that fell out of it, and how the behavior model was built and tested.</p>
+        <p>Findings from running all <span class="nA">2,000+</span> rigid SimReady assets through the same pokes, the physics bugs that fell out of it, and how well sorting by movement holds up.</p>
         <dl class="recap">
           <div><dt>What I did</dt><dd>I put <span class="nA">2,000+</span> objects through the same pushes, tilting floor and drops in a physics simulator, then matched the ones that reacted alike.</dd></div>
-          <div><dt>How I checked it</dt><dd>I held back three tests: a new push, a new ramp and a new drop. Then I guessed each object's reaction to them from its 5 closest matches.</dd></div>
-          <div><dt>What I found</dt><dd>Matching by movement explained about <b id="sumB">half</b> of the differences in how objects reacted. Matching by looks explained about <b id="sumA">a sixth</b>.</dd></div>
-          <div><dt>What it doesn't show</dt><dd>Everything here is simulated. No real robot or real object was tested, and the size of the lead depends on the simulator and how detailed the shapes are.</dd></div>
+          <div><dt>How I checked it</dt><dd>I wrote the rules first, then ran five new tests on about 1,300 of the objects: two pushes, a ramp, a drop and a rolling ball. I predicted each object's movement in them from its 5 closest matches.</dd></div>
+          <div><dt>What I found</dt><dd>Sorting by behavior predicted movement best, with a score of <b id="sumB">0.66</b> out of 1. Physical properties scored <b id="sumP"></b>, 3D shape <b id="sumS"></b>, appearance <b id="sumA"></b> and object type <b id="sumT"></b>. The order was the same in a second simulator.</dd></div>
+          <div><dt>What it doesn't show</dt><dd>Everything here is simulated. No real robot or real object was tested, and one person checked the object types.</dd></div>
         </dl>
         <nav class="chips" aria-label="Jump to">
           <button type="button" class="chip" data-goto="same">Different looks, same behavior</button>
           <button type="button" class="chip" data-goto="diff">Same looks, different behavior</button>
           <button type="button" class="chip" data-goto="qa">Physics QA</button>
           <button type="button" class="chip" data-goto="how">How it works</button>
-          <button type="button" class="chip" data-goto="test">How I tested it</button>
+          <button type="button" class="chip" data-goto="test">Results</button>
         </nav>
       </header>
 
       <section class="block" id="same" aria-labelledby="same-h">
         <div class="block-head">
           <h2 id="same-h">Different looks, same behavior</h2>
-          <p>Pairs that sit side by side in behavior space but far apart by appearance. Recolored copies of one mesh and items from the same product family are excluded. To a robot pushing them around, these are nearly the same object.</p>
+          <p>Pairs that sit side by side in behavior space but far apart by appearance. Recolored copies of one mesh and items from the same product family are excluded. In these pushes, ramps and drops, they reacted almost the same way.</p>
         </div>
         <div class="pairs" id="samePairs"></div>
       </section>
@@ -589,21 +604,29 @@ footer { font-size: 14.5px; }
           <li><h3>Poke every asset the same way</h3><p>Each rigid asset is loaded with the mass, center of mass, inertia, friction and collision shape authored in its USD. It then gets ten pokes, three times each with small jitter: a push with a bar at 20%, 50% and 85% of its height along two axes, a floor that tilts to 45°, and two drops. Push speed and timing scale with √(g × size), so a mug and a fridge are tested alike.</p></li>
           <li><h3>Summarize how it reacted</h3><p>Two ways. Simulation statistics: max tilt, slide distance, slip and tip angles, bounces and settle time for each probe, averaged over repeats. And a self-supervised JEPA that sees a few of an object's pokes and predicts the latent of another, with no labels and no hand-picked features.</p></li>
           <li><h3>Search by similarity</h3><p>Neighbors are the objects whose summaries are most similar (cosine similarity). They respond to pushes, ramps and drops alike, whatever their size, color or category. The map in the corner places every object by t-SNE on the default summary.</p></li>
-          <li><h3>Check on probes nobody saw</h3><p>Three held-out probes: a diagonal push at 65% height and 1.4x speed, a diagonal ramp, and a 45° drop from twice the height. If an object's five nearest neighbors predict how it reacts to those, the search captured behavior.</p></li>
+          <li><h3>Check on movements nobody saw</h3><p>Five new tests, none of them used for sorting: a push at 35% height, a faster push at 75% height, a ramp, a drop and a rolling ball, each from a new direction. If an object's five closest matches predict how it moves in those, the sorting captured behavior.</p></li>
         </ol>
       </section>
 
       <section class="block" id="test" aria-labelledby="test-h">
         <div class="block-head">
-          <h2 id="test-h">How I tested it</h2>
+          <h2 id="test-h">Which way of sorting works best?</h2>
           <p id="testIntro"></p>
         </div>
         <div class="chart" id="chart">
-          <div><h3>Do an object's 5 nearest neighbors predict its reaction to unseen probes?</h3><p class="sub" id="chartSub"></p></div>
+          <div><h3>Behavior predicted new movement best</h3><p class="sub" id="chartSub"></p></div>
           <div id="bars"></div>
-          <div><h3>The same neighbors, scored against PhysX</h3><p class="sub">Neighbors still come from MuJoCo. The ground truth is PhysX 5, the engine SimReady targets: first with identical collision hulls (engine only), then with SDF collision, NVIDIA's PhysX setting, on a fixed random sample. Each index holds only the assets simulated in that engine.</p></div>
-          <div id="crossBars"></div>
           <details><summary>Show the full table</summary><div class="tablewrap"><table id="evalTable"></table></div></details>
+        </div>
+        <div class="chart">
+          <div><h3>It works best in the setup it was measured in</h3><p class="sub" id="gridSub"></p></div>
+          <div class="tablewrap"><table class="xfer" id="xfer"></table></div>
+          <p class="sub" id="gridNote"></p>
+        </div>
+        <div class="chart">
+          <div><h3>It helped a little when teaching a pushing policy</h3><p class="sub" id="pushSub"></p></div>
+          <div id="pushBars"></div>
+          <p class="sub" id="pushNote"></p>
         </div>
         <h3 class="subhead">What I checked</h3>
         <ul class="checks" id="checks"></ul>
@@ -614,7 +637,7 @@ footer { font-size: 14.5px; }
 
     <footer>
       <p>3D assets and thumbnails: <a href="https://huggingface.co/datasets/nvidia/simready-assets">NVIDIA SimReady</a> on Hugging Face, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Meshes were simplified and thumbnails resized for this page.</p>
-      <p>By Janelle Ghanem. Code, data and every number: <a href="https://github.com/ghanemja/behaviors">github.com/ghanemja/behaviors</a>.</p>
+      <p>By Janelle Ghanem. Code and data for the search: <a href="https://github.com/ghanemja/behaviors">github.com/ghanemja/behaviors</a>. The scores on this page: <a href="round2.json">round2.json</a>.</p>
       <p>Physics: MuJoCo 3.17 and PhysX 5 (SAPIEN 3), both on CPU. Appearance embeddings: SigLIP2 ViT-B/16 (OpenCLIP). Behavior: statistics of the probe runs, and a small cross-probe JEPA trained on CPU.</p>
     </footer>
   </main>
@@ -680,7 +703,7 @@ const searchHint = () => matchMedia("(max-width: 600px)").matches ? `Search ${A.
 const DOES = { "slides": "slide", "tips high": "tip if pushed high", "tippy": "tip easily", "rolls": "roll" };
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (matchMedia("(max-width: 600px)").matches) document.getElementById("q").placeholder = "Search objects";
-let D, A, NF;
+let D, A, NF, R2 = null;
 let probe = "push_high", query = 0, playing = !reduce, t0 = performance.now(), tPaused = 2.6;
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const $ = (s) => document.querySelector(s);
@@ -1014,7 +1037,7 @@ function tileHTML(i, score, kind) {
 function buildStage() {
   qView = new View($("#qview"));
   const keyOf = (m) => (m === "def") === (D.method === "stats") ? "Rollout statistics (hand-built)" : "JEPA behavior embedding";
-  const note = () => { const k = keyOf(behMode); $("#behNote").textContent = `R² ${D.eval.main[k].R2.toFixed(2)} on unseen probes`; };
+  const note = () => { const k = keyOf(behMode); $("#behNote").textContent = `scored ${D.eval.main[k].R2.toFixed(2)} in my first round of tests`; };
   if (D.method !== "stats") { const [b0, b1] = $("#behMode").children; b0.textContent = "Learned (JEPA)"; b1.textContent = "Simulation statistics"; }
   $("#behMode").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; behMode = b.dataset.m;
     [...$("#behMode").children].forEach((c) => c.setAttribute("aria-pressed", c === b)); note(); setQuery(query, false); });
@@ -1233,82 +1256,82 @@ function wireMap() {
 }
 
 // ---------- results ----------
-const METHODS = [
-  ["Rollout statistics (hand-built)", "Simulation statistics", "max tilt, slide distance, slip angle… of the probe runs", "hl"],
-  ["JEPA behavior embedding", "Learned (JEPA)", "self-supervised on the same probe runs", "hl2"],
-  ["JEPA trained on dev assets only", "Learned (JEPA), dev assets only", "never saw the test assets"],
-  ["Static stability (no simulation)", "Static stability, no simulation", "tip and slip angles, center-of-mass height from geometry"],
-  ["Physics metadata", "Physics metadata", "mass, size, center of mass, friction"],
-  ["Appearance + physics metadata", "Appearance + metadata", "both of the above"],
-  ["Appearance (SigLIP2)", "Appearance (SigLIP2)", "image embedding of NVIDIA's thumbnails"],
-  ["Category words (TF-IDF of names)", "Words in the name", "e.g. bucket, bottle, crate"],
-  ["Random", "Random", "chance level"],
+const SORTS = [
+  ["Behavior", "Behavior", "how it moved in the basic pokes", "hl"],
+  ["Properties", "Physical properties", "mass, size, friction, balance"],
+  ["3D shape", "3D shape", "an embedding of its geometry"],
+  ["Appearance", "Appearance", "an embedding of its picture"],
+  ["Type", "Object type", "its name, such as mug or crate"],
 ];
-const LABEL = Object.fromEntries(METHODS.map(([k, l]) => [k, l]));
-function barsHTML(rows, max) {
-  const min = Math.min(-0.1, ...rows.map((r) => r.lo));
-  const span = max - min, x = (v) => ((v - min) / span) * 100;
-  const ticks = [-0.2, 0, 0.2, 0.4, 0.6, 0.8].filter((t) => t >= min && t <= max);
-  return `<div class="bars">` + rows.map((r) => `<div class="lab">${LABEL[r.n] || r.n}<small>${r.s}</small></div><div class="track">${ticks.map((t) => `<span class="gridl${t === 0 ? " zero" : ""}" style="left:${x(t)}%"></span>`).join("")}`
-    + `<span class="bar${r.hl ? " " + r.hl : ""}" style="left:${x(Math.min(0, r.v))}%;width:${Math.abs(x(r.v) - x(0))}%" title="${r.n}: R² ${r.v.toFixed(3)}"></span>`
-    + `<span class="ci" style="left:${x(r.lo)}%;width:${x(r.hi) - x(r.lo)}%"></span></div><div class="val">${r.v.toFixed(2)}</div>`).join("")
-    + `</div><div class="axis"><span></span><div class="ticks">${ticks.map((t) => `<span style="left:${x(t)}%">${t.toFixed(1)}</span>`).join("")}</div><span></span></div>`;
+const PUSH = [...SORTS, ["Everything", "Every other object", "no sorting at all"], ["Random", "Random picks", "no sorting, same number of objects"]];
+const f2 = (v) => v.toFixed(2).replace("-", "\u2212"), pct1 = (v) => (v * 100).toFixed(1), ci = (d) => `${f2(d.low)} to ${f2(d.high)}`, ciP = (d) => `${pct1(d.low).replace("-", "\u2212")} to ${pct1(d.high)}`;
+function barsHTML(rows, max, fmt, tickFmt, ticks) {
+  const x = (v) => (v / max) * 100;
+  return `<div class="bars">` + rows.map((r) => `<div class="lab">${r.n}<small>${r.s}</small></div><div class="track">${ticks.map((t) => `<span class="gridl${t === 0 ? " zero" : ""}" style="left:${x(t)}%"></span>`).join("")}`
+    + `<span class="bar${r.hl ? " " + r.hl : ""}" style="left:0;width:${x(r.v)}%" title="${r.n}: ${fmt(r.v)}"></span>`
+    + `<span class="ci" style="left:${x(r.lo)}%;width:${x(r.hi) - x(r.lo)}%"></span></div><div class="val">${fmt(r.v)}</div>`).join("")
+    + `</div><div class="axis"><span></span><div class="ticks">${ticks.map((t) => `<span style="left:${x(t)}%">${tickFmt(t)}</span>`).join("")}</div><span></span></div>`;
 }
+const rowsOf = (list, src) => list.filter(([k]) => src[k]).map(([k, n, s, hl]) => ({ n, s, hl, v: src[k].score, lo: src[k].low, hi: src[k].high }));
 function buildChart() {
-  const E = D.eval;
-  const rows = METHODS.filter(([k]) => E.main[k]).map(([k, , s, hl]) => ({ n: k, s, hl, v: E.main[k].R2, lo: E.main[k].ci[0], hi: E.main[k].ci[1] }));
-  $("#bars").innerHTML = barsHTML(rows, 0.9);
-  const cross = Object.entries(E.cross || {});
-  $("#crossBars").innerHTML = cross.map(([label, c]) => {
-    const r = METHODS.filter(([k]) => c.R2[k]).map(([k, , s, hl]) => ({ n: k, s, hl, v: c.R2[k].R2, lo: c.R2[k].ci[0], hi: c.R2[k].ci[1] }));
-    return `<h4>${label.replace("cross-engine: ", "")} <small>${c.n.toLocaleString()} assets, ${c.nq.toLocaleString()} test queries; engines agree on tip vs no tip in ${(c.agree * 100).toFixed(0)}% of probe runs (${(c.agree_clear * 100).toFixed(0)}% away from the tipping point)</small></h4>` + barsHTML(r, 0.9);
-  }).join("");
-  $("#evalTable").innerHTML = `<thead><tr><th>Method</th><th>R²</th><th>95% CI</th><th>No duplicate exclusion</th><th>k=1</th><th>k=10</th></tr></thead><tbody>` +
-    rows.map((r) => `<tr><td>${LABEL[r.n] || r.n}</td><td>${r.v.toFixed(3)}</td><td>${r.lo.toFixed(2)} to ${r.hi.toFixed(2)}</td><td>${E.nodup[r.n] != null ? E.nodup[r.n].toFixed(3) : "–"}</td><td>${E.k["k=1"][r.n] != null ? E.k["k=1"][r.n].toFixed(3) : "–"}</td><td>${E.k["k=10"][r.n] != null ? E.k["k=10"][r.n].toFixed(3) : "–"}</td></tr>`).join("") + `</tbody>`;
+  const S = R2.sort;
+  $("#bars").innerHTML = [["MuJoCo", "Movement in MuJoCo"], ["PhysX", "The same matches, movement in PhysX"]].map(([e, h]) =>
+    `<h4>${h} <small>${S[e].objects.toLocaleString()} objects</small></h4>` + barsHTML(rowsOf(SORTS, S[e].R2), 0.8, f2, (t) => t.toFixed(1), [0, 0.2, 0.4, 0.6, 0.8])).join("");
+  const T = [...SORTS.map(([k, n]) => [k, k === "Type" ? "Object type, checked by hand" : n]), ["Type + size", "Object type plus size"], ["Type (broad group)", "NVIDIA's broader groups"], ["Random", "Random picks"]];
+  $("#evalTable").innerHTML = `<thead><tr><th>Sorted by</th><th>MuJoCo</th><th>95% range</th><th>PhysX</th><th>95% range</th></tr></thead><tbody>` +
+    T.map(([k, n]) => `<tr><td>${n}</td>` + ["MuJoCo", "PhysX"].map((e) => `<td>${f2(S[e].R2[k].score)}</td><td>${ci(S[e].R2[k])}</td>`).join("") + `</tr>`).join("") + `</tbody>`;
+  const W = ["MuJoCo simple", "MuJoCo detailed", "PhysX simple", "PhysX detailed", "PhysX SDF"], X = R2.setups, G = X["grid (behavior measured in, scored in)"];
+  const cell = (a, b) => { const v = G[`${a} -> ${b}`], k = Math.max(0, Math.min(1, (v - 0.2) / 0.4)); return `<td${a === b ? ' class="same"' : ""} style="background:rgba(255,122,61,${(0.06 + 0.5 * k).toFixed(2)})">${f2(v)}</td>`; };
+  $("#xfer").innerHTML = `<thead><tr><th>Sorted by</th>${W.map((b) => `<th>${b.replace(" ", "<br>")}</th>`).join("")}</tr></thead><tbody>` +
+    [...W.map((a) => [a, "Behavior in " + a]), ["Properties", "Physical properties"], ["Type", "Object type"]].map(([a, n]) => `<tr${a === "Properties" ? ' class="gap"' : ""}><th scope="row">${n}</th>${W.map((b) => cell(a, b)).join("")}</tr>`).join("") + `</tbody>`;
+  $("#pushBars").innerHTML = barsHTML(rowsOf(PUSH, R2.push.F.success), 0.9, (v) => `${pct1(v)}%`, (t) => `${Math.round(t * 100)}%`, [0, 0.4, 0.8]);
 }
 
 function buildChecks() {
-  const E = D.eval, m = E.main, r2 = (k) => (m[k] ? m[k].R2.toFixed(2) : "–");
-  const pc = (x) => `${Math.round(x * 100)}%`;
-  const parts = E.cross["cross-engine: PhysX, same hulls"], sdf = E.cross["cross-engine: PhysX, SDF collision (NVIDIA's PhysX variant)"];
-  const dJ = E.paired["JEPA behavior embedding minus Rollout statistics (hand-built)"];
-  $("#testIntro").textContent = `Everything here was fixed before looking at test results. The 276 assets used while building the method are the development set; the other ${E.n_test.toLocaleString()} are the test set, and every score below is on them.`;
-  $("#chartSub").textContent = `R² of the neighbors' average reaction, over 11 outcomes of the 3 held-out probes. Whiskers are 95% bootstrap intervals. The query's product family and recolored copies of its mesh are excluded from its neighbors. For scale, an object's own rerun with a slightly different yaw and speed scores about ${E.repeat ? E.repeat.toFixed(2) : "0.8"}.`;
+  const S = R2.sort, M = S.MuJoCo, P = S.PhysX, X = R2.setups, F = R2.push.F, O = R2.push.F2, E = D.eval;
+  $("#testIntro").textContent = "This is my second round of tests. I wrote down the rules before running it, fixed two problems from the first round, and scored every way of sorting on movements none of them had seen.";
+  $("#chartSub").textContent = "The score (R\u00b2) says how well an object's 5 closest matches predict how it moves: how far it slides, how much it leans or spins, whether it falls and so on. 1 is perfect and 0 is no better than guessing the average. Thin lines are 95% ranges. Behavior was always measured in MuJoCo, and copies of the same mesh are never matched to each other.";
+  $("#gridSub").textContent = `Each column is the setup where movement was predicted, on ${X.objects} objects. "Simple" and "detailed" are how closely the collision shape follows the object, and SDF is NVIDIA's own detailed setting. Outlined numbers were measured and predicted in the same setup.`;
+  $("#gridNote").textContent = `Behavior averages ${f2(X["same world"])} in the setup it was measured in and ${f2(X["other worlds"])} in the others. It still carries over well between most setups, but it loses much of its lead over physical properties when it's measured in another setup and used with SDF shapes. So measure it in the setup you'll train in.`;
+  $("#pushSub").textContent = `A small policy learned to push an object a set distance without tipping it. I trained it on objects similar to the ones it would face, picked by each way of sorting, and counted how many of ${F.objects} objects it pushed correctly. This ran in MuJoCo.`;
+  const dt = F["behavior minus"]["Type"], da = O["behavior minus"]["Appearance"], b1 = R2["backup push"];
+  $("#pushNote").innerHTML = `Behavior beat object type by ${pct1(dt.difference)} points (95% range ${ciP(dt)}). That's a narrow win: it just missed my cutoff in both backup checks, one without cardboard boxes and one without objects that tip over on their own. <b>Physical properties did just as well as behavior, and so did training on every object.</b> Sorting helps by needing far fewer objects. I also tested one object at a time, trained on its behavior matches or its look-alikes. Behavior got ${pct1(O.success.Behavior.score)}% and look-alikes ${pct1(O.success.Appearance.score)}%, which is too close to call (${ciP(da)} points).`;
   const checks = [
-    `<b>Physics sanity.</b> Boxes with textbook answers (slide or tip under a push, slip or tip on a ramp) behave correctly in both MuJoCo and PhysX. PhysX needed 64 solver iterations to pass; that's the setting used.`,
-    `<b>Both engines, same inputs.</b> MuJoCo and PhysX get identical collision hulls, mass properties and friction at every contact. They agree on tip vs no tip in ${parts ? pc(parts.agree) : "–"} of probe runs, and ${parts ? pc(parts.agree_clear) : "–"} away from the tipping point.`,
-    `<b>NVIDIA's own physics data.</b> Mass, center of mass and inertia are read from the USD following USD Physics precedence (values on the rigid body override the colliders). The MuJoCo, PhysX and Newton variants of each asset author the same values, except 7 assets whose MuJoCo variant leaves out mass properties the PhysX variant has.`,
-    `<b>No near-duplicates.</b> Recolored copies would make search look better than it is: without excluding them, appearance search scores ${E.nodup["Appearance (SigLIP2)"].toFixed(2)} instead of ${r2("Appearance (SigLIP2)")}.`,
-    `<b>Generalizes to new assets.</b> A JEPA trained only on the 276 development assets scores ${r2("JEPA trained on dev assets only")} on the test assets, the same as one trained on everything (${r2("JEPA behavior embedding")}).`,
-    `<b>Every license.</b> All 2,576 assets ship the same LICENSE.txt, Creative Commons Attribution 4.0, checked one by one.`,
-    `<b>Reproducible.</b> Fixed seeds everywhere, pinned versions, and one script that rebuilds every number on a 4-core CPU.`,
+    `<b>Rules first.</b> I fixed what counts as a win before running any of the new tests, and corrected for checking six claims at once.`,
+    `<b>Two fixes from the first round.</b> An object spinning flat on the floor used to count as tipping, and 128 objects had badly simplified collision shapes. Both are fixed in these scores.`,
+    `<b>Backup checks.</b> Behavior also beat type and physical properties without cardboard boxes, without objects that tip over on their own, with 1 or 20 matches instead of 5, and with a different measure of similarity.`,
+    `<b>Recomputed separately.</b> A second program, written on its own, gave the same main scores.`,
+    `<b>Physics sanity.</b> I compared both simulators with 93 textbook cases. MuJoCo passed all 93 and PhysX passed 87.`,
+    `<b>NVIDIA's own physics data.</b> Mass, center of mass and inertia come straight from the authored files.`,
   ];
   $("#checks").innerHTML = checks.map((c) => `<li><span>${c}</span></li>`).join("");
   const limits = [
-    `<b>Simulation only.</b> No real objects were pushed. Matching real video to assets by behavior is the next step.`,
-    `<b>Engines disagree near tipping points.</b> About ${parts ? pc(parts.near) : "–"} of probe runs end near the tipping point, where small modelling differences flip the outcome. Scored against PhysX, the same neighbors keep a clear lead over appearance, at lower absolute values.`,
-    sdf ? `<b>Simulation's edge over geometry depends on the engine.</b> In MuJoCo, simulation statistics beat a no-simulation stability descriptor (${r2("Rollout statistics (hand-built)")} vs ${r2("Static stability (no simulation)")}). Against PhysX with NVIDIA's SDF collision they don't (${sdf.R2["Rollout statistics (hand-built)"].R2.toFixed(2)} vs ${sdf.R2["Static stability (no simulation)"].R2.toFixed(2)}). Every behavior method still beats appearance (${sdf.R2["Appearance (SigLIP2)"].R2.toFixed(2)}). Search should use the engine you will train in.` : "",
-    `<b>The learned model is not the best method.</b> The JEPA trails simple statistics of the same probe runs by ${Math.abs(dJ.difference).toFixed(2)} R² (95% interval ${Math.abs(dJ["95% CI"][1]).toFixed(2)} to ${Math.abs(dJ["95% CI"][0]).toFixed(2)}). Here the simulator does the heavy lifting; a learned model earns its place when you don't know what to measure, such as video.`,
-    `<b>My probes, not every task.</b> Pushes, a tilting floor and drops. Grasping, stacking and contact with other materials are not tested.`,
-    `<b>Rigid objects only.</b> Objects with 2 to 4 rigid parts are frozen into one body; 371 articulated assets with more parts are left out.`,
-    `<b>Withdrawn objects.</b> NVIDIA took 167 assets out of SimReady on December 3, 2026. The 82 that were in this search have been removed. The scores and run counts here are from before that, when they were included.`,
-    `<b>Size-normalized.</b> Neighbors behave alike at their own scale; size and mass are shown separately so you can filter.`,
+    `<b>Simulation only.</b> No real robot and no real objects were tested. Grasping, stacking and jointed objects weren't either.`,
+    `<b>Type came last, but not clearly.</b> It's too close to appearance to call (${f2(M.R2.Type.score)} and ${f2(M.R2.Appearance.score)} in MuJoCo). That makes sense, since labels mostly reflect how things look.`,
+    `<b>Physical properties and 3D shape are level.</b> Either is a reasonable choice when you can't simulate.`,
+    `<b>One person checked the object types.</b> A second person's check is still to come.`,
+    `<b>Closest earlier work.</b> <a href="https://arxiv.org/abs/2612.04156">SimSure</a> already picks robot training objects by how they interact instead of by category. What I add is comparing five ways of sorting, and testing them across simulators and collision shapes.`,
+    `<b>The search still uses my first round of simulations.</b> The matches, the map, the replays and the example pairs come from before the two fixes, so some matches will change when I rebuild them.`,
+    `<b>The learned model is an earlier result.</b> The JEPA wasn't part of this round. In the first round it scored ${f2(E.main["JEPA behavior embedding"].R2)}, below the simulation statistics at ${f2(E.main["Rollout statistics (hand-built)"].R2)}. Those numbers used different tests, so don't compare them with the scores above.`,
+    `<b>Errors in the source data.</b> Some objects have authored mass values that can't be right (see Physics QA). I used them as they are.`,
+    `<b>Withdrawn objects.</b> NVIDIA took 167 objects out of SimReady in December 2026. None of them are in this search or in these scores.`,
   ];
-  $("#limits").innerHTML = limits.filter(Boolean).map((c) => `<li>${c}</li>`).join("");
+  $("#limits").innerHTML = limits.map((c) => `<li>${c}</li>`).join("");
 }
 
 // the map opens as a pop-up while the data loads
 $(".app").inert = true; $(".appbar").inert = true;
 setToggle(); wireMap(); drawMap();
 $("#mcGo").focus({ preventScroll: true });
-fetch("data.json").then((r) => r.json()).then((data) => {
-  D = data; A = data.assets; NF = data.nframes;
+const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+Promise.all([getJSON("data.json"), getJSON("round2.json")]).then(([data, round2]) => {
+  R2 = round2; D = data; A = data.assets; NF = data.nframes;
   document.querySelectorAll(".nA").forEach((el) => { el.textContent = A.length.toLocaleString(); });
   qIn.placeholder = searchHint();
-  if (data.runs) $("#statRuns").textContent = data.runs.toLocaleString();
-  const mJ = data.eval.main[data.method === "stats" ? "Rollout statistics (hand-built)" : "JEPA behavior embedding"], mA = data.eval.main["Appearance (SigLIP2)"];
-  if (mJ && mA) $("#statR2").textContent = `${mJ.R2.toFixed(2)} vs ${mA.R2.toFixed(2)}`;
-  if (mJ && mA) { $("#sumB").textContent = `${Math.round(mJ.R2 * 100)}%`; $("#sumA").textContent = `${Math.round(mA.R2 * 100)}%`; }
+  $("#statRuns").textContent = R2.runs.toLocaleString();
+  const top = R2.sort.MuJoCo.R2;
+  $("#statR2").textContent = `${f2(top.Behavior.score)} vs ${f2(top.Type.score)}`;
+  for (const [id, k] of [["#sumB", "Behavior"], ["#sumP", "Properties"], ["#sumS", "3D shape"], ["#sumA", "Appearance"], ["#sumT", "Type"]]) $(id).textContent = f2(top[k].score);
   query = Math.max(0, A.findIndex((a) => a.id === "food_canned_peach_a03"));
   buildProbes(); buildSearch(); buildPicker(); buildStage(); buildPairs(); buildQA(); buildLegend(); buildChart(); buildChecks();
   setQuery(query, false);

@@ -1,0 +1,550 @@
+{
+ "by": "Janelle Ghanem, github.com/ghanemja",
+ "note": "Round 2 results. Scores are R2 with 95% intervals; pushing scores are shares of pushes that worked.",
+ "runs": 188143,
+ "sort": {
+  "MuJoCo": {
+   "objects": 1292,
+   "R2": {
+    "Behavior": {
+     "score": 0.6565,
+     "low": 0.6177,
+     "high": 0.6814
+    },
+    "Properties": {
+     "score": 0.4798,
+     "low": 0.4008,
+     "high": 0.5351
+    },
+    "3D shape": {
+     "score": 0.4583,
+     "low": 0.3931,
+     "high": 0.5075
+    },
+    "Appearance": {
+     "score": 0.4149,
+     "low": 0.3395,
+     "high": 0.4741
+    },
+    "Type": {
+     "score": 0.3832,
+     "low": 0.315,
+     "high": 0.4379
+    },
+    "Type (broad group)": {
+     "score": 0.0118,
+     "low": -0.0814,
+     "high": 0.0708
+    },
+    "Type + size": {
+     "score": 0.3708,
+     "low": 0.2788,
+     "high": 0.4422
+    },
+    "Random": {
+     "score": -0.2073,
+     "low": -0.2617,
+     "high": -0.1974
+    }
+   },
+   "behavior minus": {
+    "Properties": {
+     "difference": 0.1768,
+     "low": 0.1299,
+     "high": 0.236,
+     "p": 0.0002
+    },
+    "3D shape": {
+     "difference": 0.1983,
+     "low": 0.1552,
+     "high": 0.2459,
+     "p": 0.0002
+    },
+    "Appearance": {
+     "difference": 0.2417,
+     "low": 0.1873,
+     "high": 0.3027,
+     "p": 0.0002
+    },
+    "Type": {
+     "difference": 0.2733,
+     "low": 0.2221,
+     "high": 0.3268,
+     "p": 0.0002
+    },
+    "Type (broad group)": {
+     "difference": 0.6447,
+     "low": 0.5852,
+     "high": 0.7257,
+     "p": 0.0002
+    },
+    "Type + size": {
+     "difference": 0.2857,
+     "low": 0.2191,
+     "high": 0.362,
+     "p": 0.0002
+    }
+   },
+   "type minus appearance": {
+    "difference": -0.0317,
+    "low": -0.0629,
+    "high": 0.0086,
+    "p": 0.1122
+   },
+   "properties minus 3D shape": {
+    "difference": 0.0215,
+    "low": -0.0339,
+    "high": 0.069,
+    "p": 0.4128
+   }
+  },
+  "PhysX": {
+   "objects": 1291,
+   "R2": {
+    "Behavior": {
+     "score": 0.5939,
+     "low": 0.5465,
+     "high": 0.628
+    },
+    "Properties": {
+     "score": 0.5003,
+     "low": 0.4289,
+     "high": 0.5539
+    },
+    "3D shape": {
+     "score": 0.4727,
+     "low": 0.4049,
+     "high": 0.5261
+    },
+    "Appearance": {
+     "score": 0.413,
+     "low": 0.3381,
+     "high": 0.4741
+    },
+    "Type": {
+     "score": 0.3952,
+     "low": 0.3206,
+     "high": 0.4566
+    },
+    "Type (broad group)": {
+     "score": 0.0283,
+     "low": -0.0763,
+     "high": 0.0941
+    },
+    "Type + size": {
+     "score": 0.3817,
+     "low": 0.2922,
+     "high": 0.4539
+    },
+    "Random": {
+     "score": -0.1996,
+     "low": -0.2579,
+     "high": -0.1898
+    }
+   },
+   "behavior minus": {
+    "Properties": {
+     "difference": 0.0936,
+     "low": 0.0532,
+     "high": 0.1413,
+     "p": 0.0002
+    },
+    "3D shape": {
+     "difference": 0.1212,
+     "low": 0.0821,
+     "high": 0.1623,
+     "p": 0.0002
+    },
+    "Appearance": {
+     "difference": 0.1809,
+     "low": 0.1321,
+     "high": 0.2338,
+     "p": 0.0002
+    },
+    "Type": {
+     "difference": 0.1987,
+     "low": 0.1481,
+     "high": 0.2524,
+     "p": 0.0002
+    },
+    "Type (broad group)": {
+     "difference": 0.5656,
+     "low": 0.5042,
+     "high": 0.6539,
+     "p": 0.0002
+    },
+    "Type + size": {
+     "difference": 0.2123,
+     "low": 0.1506,
+     "high": 0.2798,
+     "p": 0.0002
+    }
+   },
+   "type minus appearance": {
+    "difference": -0.0178,
+    "low": -0.0445,
+    "high": 0.0084,
+    "p": 0.1834
+   },
+   "properties minus 3D shape": {
+    "difference": 0.0276,
+    "low": -0.0163,
+    "high": 0.0699,
+    "p": 0.2106
+   }
+  }
+ },
+ "setups": {
+  "objects": 281,
+  "grid (behavior measured in, scored in)": {
+   "MuJoCo simple -> MuJoCo simple": 0.5183,
+   "MuJoCo detailed -> MuJoCo simple": 0.5141,
+   "PhysX simple -> MuJoCo simple": 0.4767,
+   "PhysX detailed -> MuJoCo simple": 0.4861,
+   "PhysX SDF -> MuJoCo simple": 0.3791,
+   "Properties -> MuJoCo simple": 0.4009,
+   "Type -> MuJoCo simple": 0.2308,
+   "MuJoCo simple -> MuJoCo detailed": 0.4366,
+   "MuJoCo detailed -> MuJoCo detailed": 0.5016,
+   "PhysX simple -> MuJoCo detailed": 0.4509,
+   "PhysX detailed -> MuJoCo detailed": 0.4751,
+   "PhysX SDF -> MuJoCo detailed": 0.3704,
+   "Properties -> MuJoCo detailed": 0.3836,
+   "Type -> MuJoCo detailed": 0.2442,
+   "MuJoCo simple -> PhysX simple": 0.5178,
+   "MuJoCo detailed -> PhysX simple": 0.498,
+   "PhysX simple -> PhysX simple": 0.5644,
+   "PhysX detailed -> PhysX simple": 0.5431,
+   "PhysX SDF -> PhysX simple": 0.4318,
+   "Properties -> PhysX simple": 0.4291,
+   "Type -> PhysX simple": 0.2724,
+   "MuJoCo simple -> PhysX detailed": 0.5057,
+   "MuJoCo detailed -> PhysX detailed": 0.5061,
+   "PhysX simple -> PhysX detailed": 0.4929,
+   "PhysX detailed -> PhysX detailed": 0.5477,
+   "PhysX SDF -> PhysX detailed": 0.4127,
+   "Properties -> PhysX detailed": 0.4281,
+   "Type -> PhysX detailed": 0.2729,
+   "MuJoCo simple -> PhysX SDF": 0.4312,
+   "MuJoCo detailed -> PhysX SDF": 0.4137,
+   "PhysX simple -> PhysX SDF": 0.427,
+   "PhysX detailed -> PhysX SDF": 0.4448,
+   "PhysX SDF -> PhysX SDF": 0.4894,
+   "Properties -> PhysX SDF": 0.4045,
+   "Type -> PhysX SDF": 0.2302
+  },
+  "E same world beats other worlds": {
+   "difference": 0.0636,
+   "low": 0.0485,
+   "high": 0.082,
+   "p": 0.0002
+  },
+  "same world": 0.5242848532095412,
+  "other worlds": 0.46068609998246834,
+  "loss from changing only the engine": {
+   "MuJoCo simple / PhysX simple": {
+    "difference": 0.0441,
+    "low": 0.0229,
+    "high": 0.0715,
+    "p": 0.0002
+   },
+   "MuJoCo detailed / PhysX detailed": {
+    "difference": 0.0341,
+    "low": 0.0146,
+    "high": 0.058,
+    "p": 0.0008
+   }
+  },
+  "loss from changing only the shapes": {
+   "MuJoCo simple / MuJoCo detailed": {
+    "difference": 0.0346,
+    "low": 0.0139,
+    "high": 0.0594,
+    "p": 0.0002
+   },
+   "PhysX simple / PhysX detailed": {
+    "difference": 0.038,
+    "low": 0.0111,
+    "high": 0.0722,
+    "p": 0.002
+   }
+  },
+  "behavior minus properties, same world": {
+   "MuJoCo simple": {
+    "difference": 0.1174,
+    "low": 0.0596,
+    "high": 0.1832,
+    "p": 0.0002
+   },
+   "MuJoCo detailed": {
+    "difference": 0.118,
+    "low": 0.0623,
+    "high": 0.1862,
+    "p": 0.0002
+   },
+   "PhysX simple": {
+    "difference": 0.1353,
+    "low": 0.0696,
+    "high": 0.2267,
+    "p": 0.0002
+   },
+   "PhysX detailed": {
+    "difference": 0.1196,
+    "low": 0.0701,
+    "high": 0.1764,
+    "p": 0.0002
+   },
+   "PhysX SDF": {
+    "difference": 0.0849,
+    "low": 0.0308,
+    "high": 0.1455,
+    "p": 0.0018
+   }
+  },
+  "MuJoCo simple behavior minus properties": {
+   "MuJoCo simple": {
+    "difference": 0.1174,
+    "low": 0.0596,
+    "high": 0.1832,
+    "p": 0.0002
+   },
+   "MuJoCo detailed": {
+    "difference": 0.053,
+    "low": -0.0201,
+    "high": 0.1301,
+    "p": 0.152
+   },
+   "PhysX simple": {
+    "difference": 0.0887,
+    "low": 0.0261,
+    "high": 0.1629,
+    "p": 0.007
+   },
+   "PhysX detailed": {
+    "difference": 0.0776,
+    "low": 0.0155,
+    "high": 0.1425,
+    "p": 0.014
+   },
+   "PhysX SDF": {
+    "difference": 0.0267,
+    "low": -0.028,
+    "high": 0.0904,
+    "p": 0.3302
+   }
+  }
+ },
+ "push": {
+  "F": {
+   "objects": 697,
+   "success": {
+    "Behavior": {
+     "score": 0.665,
+     "low": 0.5998,
+     "high": 0.7195
+    },
+    "Properties": {
+     "score": 0.6813,
+     "low": 0.6094,
+     "high": 0.7412
+    },
+    "3D shape": {
+     "score": 0.6552,
+     "low": 0.5881,
+     "high": 0.7106
+    },
+    "Appearance": {
+     "score": 0.6472,
+     "low": 0.5827,
+     "high": 0.7007
+    },
+    "Type": {
+     "score": 0.6278,
+     "low": 0.5631,
+     "high": 0.6811
+    },
+    "Type (broad group)": {
+     "score": 0.581,
+     "low": 0.5135,
+     "high": 0.6399
+    },
+    "Type + size": {
+     "score": 0.6275,
+     "low": 0.5641,
+     "high": 0.6801
+    },
+    "Random": {
+     "score": 0.5377,
+     "low": 0.474,
+     "high": 0.5951
+    },
+    "Everything": {
+     "score": 0.6801,
+     "low": 0.6164,
+     "high": 0.7326
+    }
+   },
+   "behavior minus": {
+    "Properties": {
+     "difference": -0.0163,
+     "low": -0.0392,
+     "high": 0.0076,
+     "p": 0.1756
+    },
+    "3D shape": {
+     "difference": 0.0098,
+     "low": -0.0181,
+     "high": 0.0367,
+     "p": 0.4956
+    },
+    "Appearance": {
+     "difference": 0.0178,
+     "low": -0.0168,
+     "high": 0.0493,
+     "p": 0.3104
+    },
+    "Type": {
+     "difference": 0.0372,
+     "low": 0.0089,
+     "high": 0.0634,
+     "p": 0.0106
+    },
+    "Type (broad group)": {
+     "difference": 0.084,
+     "low": 0.0585,
+     "high": 0.1113,
+     "p": 0.0002
+    },
+    "Type + size": {
+     "difference": 0.0375,
+     "low": 0.0085,
+     "high": 0.063,
+     "p": 0.014
+    },
+    "Random": {
+     "difference": 0.1273,
+     "low": 0.0969,
+     "high": 0.1604,
+     "p": 0.0002
+    },
+    "Everything": {
+     "difference": -0.0151,
+     "low": -0.0487,
+     "high": 0.0156,
+     "p": 0.3374
+    }
+   }
+  },
+  "F2": {
+   "objects": 697,
+   "success": {
+    "Behavior": {
+     "score": 0.7078,
+     "low": 0.6408,
+     "high": 0.764
+    },
+    "Properties": {
+     "score": 0.7131,
+     "low": 0.6408,
+     "high": 0.772
+    },
+    "3D shape": {
+     "score": 0.6758,
+     "low": 0.6127,
+     "high": 0.7268
+    },
+    "Appearance": {
+     "score": 0.6695,
+     "low": 0.6058,
+     "high": 0.7219
+    },
+    "Type": {
+     "score": 0.6523,
+     "low": 0.5862,
+     "high": 0.7057
+    },
+    "Type (broad group)": {
+     "score": 0.6193,
+     "low": 0.554,
+     "high": 0.6742
+    },
+    "Type + size": {
+     "score": 0.6466,
+     "low": 0.5849,
+     "high": 0.6976
+    },
+    "Random": {
+     "score": 0.4672,
+     "low": 0.404,
+     "high": 0.5232
+    }
+   },
+   "behavior minus": {
+    "Properties": {
+     "difference": -0.0053,
+     "low": -0.037,
+     "high": 0.0246,
+     "p": 0.7692
+    },
+    "3D shape": {
+     "difference": 0.032,
+     "low": -0.0065,
+     "high": 0.0664,
+     "p": 0.0976
+    },
+    "Appearance": {
+     "difference": 0.0383,
+     "low": -0.0011,
+     "high": 0.0743,
+     "p": 0.0602
+    },
+    "Type": {
+     "difference": 0.0555,
+     "low": 0.0142,
+     "high": 0.0909,
+     "p": 0.0112
+    },
+    "Type (broad group)": {
+     "difference": 0.0885,
+     "low": 0.0498,
+     "high": 0.1222,
+     "p": 0.0002
+    },
+    "Type + size": {
+     "difference": 0.0612,
+     "low": 0.0154,
+     "high": 0.1024,
+     "p": 0.0104
+    },
+    "Random": {
+     "difference": 0.2406,
+     "low": 0.1999,
+     "high": 0.283,
+     "p": 0.0002
+    }
+   }
+  }
+ },
+ "backup push": {
+  "without cardboard boxes": {
+   "difference": 0.0343,
+   "low": 0.0051,
+   "high": 0.064,
+   "p": 0.0212
+  },
+  "without tipping at rest": {
+   "difference": 0.0391,
+   "low": 0.0068,
+   "high": 0.0674,
+   "p": 0.0172
+  }
+ },
+ "p after Holm correction": {
+  "A": 0.0012,
+  "C": 0.0012,
+  "E": 0.0012,
+  "F": 0.042,
+  "B": 0.3668,
+  "D": 0.4128
+ }
+}
