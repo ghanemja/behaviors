@@ -666,7 +666,7 @@ footer { font-size: 14.5px; }
         </div>
         <ol class="how">
           <li><h3>Poke every asset the same way</h3><p>Each rigid asset is loaded with the mass, center of mass, inertia, friction and collision shape authored in its USD. It then gets ten pokes, three times each with small jitter: a push with a bar at 20%, 50% and 85% of its height along two axes, a floor that tilts to 45°, and two drops. Push speed and timing scale with √(g × size), so a mug and a fridge are tested alike.</p></li>
-          <li><h3>Summarize how it reacted</h3><p>Two ways. Simulation statistics: max tilt, slide distance, slip and tip angles, bounces and settle time for each probe, averaged over repeats. And a self-supervised JEPA that sees a few of an object's pokes and predicts the latent of another, with no labels and no hand-picked features.</p></li>
+          <li><h3>Summarize how it reacted</h3><p>Two ways. Simulation statistics: how far it leaned and spun, slide distance, slip and tip angles, bounces and settle time for each probe, averaged over repeats. And a self-supervised JEPA that sees a few of an object's pokes and predicts the latent of another, with no labels and no hand-picked features.</p></li>
           <li><h3>Search by similarity</h3><p>Neighbors are the objects whose summaries are most similar (cosine similarity). They respond to pushes, ramps and drops alike, whatever their size, color or category. The map in the corner places every object by t-SNE on the default summary.</p></li>
           <li><h3>Check on movements nobody saw</h3><p>Five new tests, none of them used for sorting: a push at 35% height, a faster push at 75% height, a ramp, a drop and a rolling ball, each from a new direction. If an object's five closest matches predict how it moves in those, the sorting captured behavior.</p></li>
         </ol>
@@ -729,7 +729,7 @@ footer { font-size: 14.5px; }
       </div>
       <div class="mc-intro">
         <h2 id="mc-title">Find objects that move alike even when they look different</h2>
-        <p>I pushed, tilted and dropped <span class="nA">2,000+</span> objects in a physics simulator. Each dot is one object, and dots close together moved in similar ways.</p>
+        <p><span class="nA">2,000+</span> objects, pushed, tilted and dropped in simulation. Each dot is one object, and neighbors move alike.</p>
         <div class="legend" id="legend"></div>
       </div>
       <canvas id="map" aria-label="Scatter plot of SimReady assets placed by behavior similarity"></canvas>
@@ -940,7 +940,7 @@ class View {
 }
 
 function frameU(now) {
-  const t = playing ? (now - t0) / 1000 : tPaused;
+  const t = Math.max(0, playing ? (now - t0) / 1000 : tPaused); // a frame can be stamped just before the click that restarted it
   const L = 4.2, hold = 1.1;
   const m = t % (L + hold);
   return Math.min(m / L, 1);
@@ -1093,7 +1093,7 @@ function tileHTML(i, score, kind) {
 function buildStage() {
   qView = new View($("#qview"));
   const keyOf = (m) => (m === "def") === (D.method === "stats") ? "Rollout statistics (hand-built)" : "JEPA behavior embedding";
-  const note = () => { const k = keyOf(behMode); $("#behNote").textContent = `scored ${D.eval.main[k].R2.toFixed(2)} in my first round of tests`; };
+  const note = () => { const k = keyOf(behMode); $("#behNote").textContent = k.startsWith("Rollout") ? `scored ${R2.sort.MuJoCo.R2.Behavior.score.toFixed(2)} in my tests` : `scored ${D.eval.main[k].R2.toFixed(2)} in my first round, on different tests`; };
   if (D.method !== "stats") { const [b0, b1] = $("#behMode").children; b0.textContent = "Learned (JEPA)"; b1.textContent = "Simulation statistics"; }
   $("#behMode").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; behMode = b.dataset.m;
     [...$("#behMode").children].forEach((c) => c.setAttribute("aria-pressed", c === b)); note(); setQuery(query, false); });
@@ -1124,6 +1124,7 @@ function setQuery(i, scroll) {
     <dl class="facts"><div><dt>Size</dt><dd>${fmtSize(a.S)}</dd></div><div><dt>Mass</dt><dd>${fmtMass(a.mass)}</dd></div>
     <div><dt>Friction</dt><dd>${a.mu.toFixed(2)}</dd></div><div><dt>Restitution</dt><dd>${a.e.toFixed(2)}</dd></div></dl>
     ${issues(a).length ? `<div class="warnbox"><strong>Data notes</strong>${issues(a).map((n) => `<span>${cap(n)}</span>`).join("")}</div>` : ""}
+    ${a.old ? `<p class="qid">Not in the new simulations. These results are from my first round.</p>` : ""}
     ${merged(a) ? `<p class="qid">Simulated as one rigid body: ${merged(a)}.</p>` : ""}`;
   const bl = behMode === "def" ? a.beh : a.alt, bs = behMode === "def" ? a.behSim : a.altSim;
   $("#behRow").innerHTML = bl.slice(0, 4).map((j, k) => tileHTML(j, bs[k], "match")).join("");
@@ -1380,7 +1381,7 @@ function buildChecks() {
     `<b>Physical properties and 3D shape are level.</b> Either is a reasonable choice when you can't simulate.`,
     `<b>One person checked the object types.</b> A second person's check is still to come.`,
     `<b>Closest earlier work.</b> <a href="https://arxiv.org/abs/2612.04156">SimSure</a> already picks robot training objects by how they interact instead of by category. What I add is comparing five ways of sorting, and testing them across simulators and collision shapes.`,
-    `<b>The search still uses my first round of simulations.</b> The matches, the map, the replays and the example pairs come from before the two fixes, so some matches will change when I rebuild them.`,
+    `<b>${A.filter((a) => a.old).length} objects kept their first results.</b> They couldn't be prepared for the new simulations, so they carry a note and never show up as a behavior match for anything else.`,
     `<b>The learned model is an earlier result.</b> The JEPA wasn't part of this round. In the first round it scored ${f2(E.main["JEPA behavior embedding"].R2)}, below the simulation statistics at ${f2(E.main["Rollout statistics (hand-built)"].R2)}. Those numbers used different tests, so don't compare them with the scores above.`,
     `<b>Errors in the source data.</b> Some objects have authored mass values that can't be right (see Physics QA). I used them as they are.`,
     `<b>Withdrawn objects.</b> NVIDIA took 167 objects out of SimReady in December 2026. None of them are in this search or in these scores.`,
