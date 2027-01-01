@@ -550,6 +550,11 @@ footer { font-size: 14.5px; }
 @media (max-width: 760px) { .hero h1 { white-space: normal; text-wrap: balance; font-size: clamp(27px, 7.6vw, 38px); } }
 @media (max-width: 999px) { .viewbtn { margin-left: auto; } #dockM { margin-left: 0; } }
 @media (max-width: 600px) { .viewbtn { padding: 0 14px; font-size: 14px; } }
+.dl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 16px; }
+.dl span { flex: 1 1 260px; }
+.dlbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 20px; border-radius: 999px; background: var(--accent); color: var(--ink); font-weight: 700; text-decoration: none; }
+.dlbtn:hover { filter: brightness(.95); }
+.dlbtn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -656,6 +661,7 @@ footer { font-size: 14.5px; }
         <div class="block-head">
           <h2 id="qa-h">Physics QA for free</h2>
           <p>Running every asset through the same pokes also checks its physics data. Each count comes from the authored USD values, or from runs that agree in both MuJoCo and PhysX. The evidence for every flagged asset is in the project's <code>qa.json</code>. Click a thumbnail to search from it.</p>
+          <p class="dl"><a class="dlbtn" href="simready_mass_property_errors.csv" download>Download the full error list (CSV)</a><span>143 assets with an impossible center of mass or inertia. This newer check also looks at each part on its own, so it finds more than the cards below.</span></p>
         </div>
         <div class="qa" id="qa"></div>
       </section>
